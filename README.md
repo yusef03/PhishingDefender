@@ -1,83 +1,61 @@
-# 🛡️ Phishing Defender
+<div align="center">
 
-## 📢 Offizielle Projektvorstellung
+# Phishing Defender
 
-**Phishing Defender** wird offiziell auf meiner Portfolio Webseite vorgestellt:
+**Ein Lernspiel, das Kindern zeigt, wie man gefälschte E-Mails erkennt.**
 
-🔗 **Projektseite:**  
-[Offizielle Projektseite von Phishing Defender](https://yusefbach.de/projects/phishing-defender.html)
+[![Download](https://img.shields.io/badge/download-Windows%20%C2%B7%20Mac%20%C2%B7%20Linux-ffc845?labelColor=2a2d33)](https://github.com/yusef03/PhishingDefender/releases/latest)
+[![Java](https://img.shields.io/badge/Java-17-454a53?labelColor=2a2d33)](https://adoptium.net)
 
-Auf dieser Seite findest du:
+[Spielen](#spielen) · [Steuerung](#steuerung) · [Technik](#technik) · [Projektseite](https://yusefbach.de/projekte/phishing-defender/)
 
-- eine ausführliche Beschreibung des Projekts
-- technische Details zur Umsetzung
-- Screenshots & visuelle Einblicke
-- Hintergründe zur Idee und Entwicklung
-- zukünftige Erweiterungen & Roadmap
+<img src="docs/bilder/spiel.webp" alt="Spielszene: Eine verdächtige E-Mail, Punktestand, Zeitleiste und ein Hinweis" width="860">
 
-**Phishing Defender** ist ein interaktives Serious Game, das entwickelt wurde, um Spielern (Zielgruppe 8-14 Jahre) auf spielerische Weise Kompetenzen im Bereich Cyber-Security zu vermitteln. Der Spieler schlüpft in die Rolle eines "Cyber-Detektivs" und muss E-Mails analysieren, um Phishing-Angriffe abzuwehren.
+</div>
 
-**5372 Code-Zeilen**
+## Worum es geht
 
----
+Du bist Cyber-Detektiv und bekommst E-Mails. Sind sie echt oder Phishing? Die Zeit läuft, und jede falsche Entscheidung kostet ein Leben. Ein Scan gibt Hinweise, kostet aber Zeit.
 
-## 🎮 Features
+| | |
+| --- | --- |
+| **Zielgruppe** | Kinder und Jugendliche von 8 bis 14 Jahren |
+| **Level** | Drei Schwierigkeitsstufen, drei Leben, Bonus nach fünf richtigen Antworten |
+| **Motivation** | Sterne, Highscores und Erfolge |
+| **Hinweise** | Ein Scan zeigt, worauf man bei der Mail achten sollte |
 
-- **Interaktives Gameplay:** Echtzeit-Analyse von E-Mails unter Zeitdruck.
-- **Visuelles Feedback:** Animierte UI mit Partikel-Effekten, pulsierenden Elementen und "Flat Design".
-- **Progression:** 3 Schwierigkeitsstufen, Highscore-System, Sterne-Bewertung und freischaltbare Achievements.
-- **Persistenz:** Automatisches Speichern von Fortschritt, Einstellungen und Highscores (Asynchron & Thread-Safe).
-- **Barrierefreiheit:** Klare visuelle Sprache (Farben, Icons) und intuitive Steuerung (Maus & Tastatur).
+## Spielen
 
----
+1. [Neueste Version herunterladen](https://github.com/yusef03/PhishingDefender/releases/latest): `PhishingDefender.exe` für Windows, `PhishingDefender.jar` für Mac und Linux.
+2. [Java 17](https://adoptium.net) oder neuer installieren, falls es noch fehlt.
+3. Datei per Doppelklick starten, oder im Terminal:
 
-## 🛠️ Technische Highlights
+```bash
+java -jar PhishingDefender.jar
+```
 
-Dieses Projekt demonstriert fortgeschrittene Java-Entwicklungskonzepte:
+Eine kleine Version läuft auch [direkt im Browser](https://yusefbach.de/projekte/phishing-defender/).
 
-- **Advanced Swing Rendering:** \* Benutzerdefinierte Komponenten (`JComponent` Override).
-  - Einsatz von `Graphics2D` (Anti-Aliasing, GradientPaint, AlphaComposite).
-  - Double-Buffering für performante Hintergrund-Animationen.
-- **Architektur:**
-  - Klare Trennung von Daten (`Model`), Logik (`Manager`) und Anzeige (`View`).
-  - **Multithreading:** Datei-Operationen (I/O) und Audio-Loading laufen in Hintergrund-Threads (`SwingWorker`, `Thread`), um die UI reaktionsfähig zu halten.
-- **Datenhaltung:**
-  - Dynamisches Laden von Level-Inhalten via **JSON** (Google Gson).
-  - Speichern von Einstellungen und Spielständen via `Properties` und Serialisierung.
-- **Audio:**
-  - Integration der Java Sound API (`Clip`, `AudioSystem`) mit dynamischer Lautstärkeregelung (dB-Berechnung).
+## Steuerung
 
----
+| Taste | Aktion |
+| --- | --- |
+| `A` | E-Mail ist sicher |
+| `L` | E-Mail ist Phishing |
+| `Leertaste` | Pause |
+| `Esc` | Zurück zur Level-Auswahl |
 
-## 🚀 Installation & Start
+## Technik
 
-### Voraussetzungen
+- **Java 17 und Swing, ohne Game-Engine.** Scrollen, Animationen und Schaltflächen sind eigene Bausteine auf Basis von `Graphics2D`.
+- **Klare Trennung.** Daten, Logik und Oberfläche liegen in getrennten Paketen.
+- **Inhalte als Daten.** Die E-Mails kommen aus einer JSON-Datei und lassen sich ohne Programmieren erweitern.
+- **Flüssige Oberfläche.** Dateien und Töne laden im Hintergrund.
 
-- Java Runtime Environment (JRE) 17 oder höher.
+Was sich wann geändert hat, steht im [Changelog](CHANGELOG.md).
 
-### Starten
+## Über das Projekt
 
-1.  Lade die `PhishingDefender.jar` herunter.
-2.  Starte das Spiel per Doppelklick oder über die Konsole:
-    ```bash
-    java -jar PhishingDefender.jar
-    ```
+Entstanden 2025 im dritten Semester meines Informatikstudiums an der Hochschule Hannover, allein geplant und umgesetzt, bewertet mit 1,0.
 
----
-
-## 🕹️ Steuerung
-
-| Taste             | Aktion                                 |
-| :---------------- | :------------------------------------- |
-| **[ A ]**         | E-Mail als **SICHER** markieren        |
-| **[ L ]**         | E-Mail als **PHISHING** markieren      |
-| **[ LEERTASTE ]** | Spiel pausieren / fortsetzen           |
-| **[ ESC ]**       | Zurück zur Level-Auswahl               |
-| **Maus**          | Interaktion mit UI-Elementen & Scanner |
-
----
-
-## 👨‍💻 Autor
-
-Entwickelt von **yusef03**.
-_Projekt für das Modul PraxisProjekt WI/SE , 2025._
+© Yusef Bach · [yusefbach.de](https://yusefbach.de) · [LinkedIn](https://www.linkedin.com/in/yusef-bach)
